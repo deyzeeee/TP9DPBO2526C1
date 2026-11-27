@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daftar Kandidat Karyawan</title>
+  <style>
+    :root{
+      --bg: #f7f8fb;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --danger: #dc2626;
+      --border: #e6e9ef;
+      --radius: 8px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color-scheme: light;
+    }
+    html,body{height:100%;margin:0;background:var(--bg);color:#0f172a;}
+    .container{max-width:980px;margin:36px auto;padding:18px;}
+    .nav-bar{display:flex;gap:8px;margin-bottom:14px;}
+    .nav-link{padding:8px 16px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);background:#eef1f6;border:1px solid transparent;}
+    .nav-link.active{background:var(--card);color:var(--accent);border-color:var(--border);box-shadow:0 1px 2px rgba(16,24,40,0.04);}
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow: 0 1px 3px rgba(16,24,40,0.04);
+    }
+    h1{margin:0 0 14px 0;font-size:20px;color:#0f172a;}
+    .alert{padding:10px 14px;border-radius:6px;font-size:13.5px;margin-bottom:14px;font-weight:500;}
+    .alert-success{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;}
+    .alert-error{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;}
+    table{width:100%;border-collapse:collapse;font-size:14px;}
+    thead th{text-align:left;padding:12px 10px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);}
+    tbody td{padding:12px 10px;border-bottom:1px solid var(--bg);vertical-align:middle;}
+    tbody tr:last-child td{border-bottom:0;}
+    .col-id{width:48px;color:var(--muted);}
+    .col-actions{width:160px;text-align:right;white-space:nowrap;}
+    .score-pill{font-weight:500;}
+    .btn{display:inline-block;padding:7px 12px;border-radius:6px;border:1px solid transparent;font-size:13px;cursor:pointer;text-decoration:none;}
+    .btn-edit{background:transparent;color:var(--accent);font-weight:600;}
+    .btn-delete{background:transparent;color:var(--danger);font-weight:600;border:none;}
+    .btn-add{background:var(--accent);color:#fff;font-weight:600;}
+    .btn-add:hover{background:var(--accent-hover);}
+    .footer-bar{margin-top:16px;display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border);}
+    tbody tr:hover td{background:rgba(37,99,235,0.02);}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar">
+      <a href="index.php?module=kandidat" class="nav-link active">Daftar Kandidat</a>
+      <a href="index.php?module=jadwal" class="nav-link">Jadwal Interview</a>
+    </nav>
+
+    <div class="card">
+      <h1>Daftar Kandidat Karyawan</h1>
+
+      {{ALERT_BOX}}
+
+      <div style="overflow:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-id">No</th>
+              <th>Nama</th>
+              <th>Posisi Dilamar</th>
+              <th>Domisili</th>
+              <th>Skor Tes</th>
+              <th>Pengalaman</th>
+              <th class="col-actions">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{TABLE_ROWS}}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer-bar">
+        <div style="color:var(--muted);font-size:13px">
+          Total Kandidat: <strong style="color:#0f172a">{{TOTAL_DATA}}</strong>
+        </div>
+        <div>
+          <a href="index.php?module=kandidat&amp;screen=add" class="btn btn-add">+ Tambah Kandidat</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
